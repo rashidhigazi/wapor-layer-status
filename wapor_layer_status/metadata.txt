@@ -1,0 +1,18 @@
+[general]
+name=WaPOR Layer Status
+description=Tells whether a dekadal FAO WaPOR v3 layer is the near-real-time or the final version, and keeps both
+about=FAO releases each dekadal WaPOR v3 layer a few days after the dekad and replaces it about two months later under the same file name. This plugin adds a Processing algorithm that lists the layers of a product and period, derives the version of each from two signs (date of the file, existence of the NDVI quality layer), writes a table with checksums, and can keep a copy of every version. Not made or endorsed by FAO.
+version=1.0.0
+qgisMinimumVersion=3.26
+author=Rashid Hegazi
+email=rashidsami29@gmail.com
+hasProcessingProvider=yes
+category=Analysis
+tags=wapor,evapotranspiration,remote sensing,irrigation,agriculture,fao,water
+homepage=https://github.com/rashidhigazi/wapor-layer-status
+repository=https://github.com/rashidhigazi/wapor-layer-status
+tracker=https://github.com/rashidhigazi/wapor-layer-status/issues
+icon=icon.png
+experimental=False
+deprecated=False
+changelog=1.0.0 First release
