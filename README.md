@@ -20,7 +20,7 @@ In the example above (Gezira Scheme, Sudan, 11-20 October 2026) the two versions
 
 **QGIS 3.26 or later:** download the ZIP from *Releases*, then *Plugins > Manage and Install Plugins > Install from ZIP*. The tool appears in the Processing Toolbox under *WaPOR Layer Status*.
 
-**ArcGIS Pro 3:** download the repository and add `WaPOR Layer Status.pyt` in the Catalog pane (*Toolboxes > Add Toolbox*). Keep it next to the folder `wapor_layer_status`.
+**ArcGIS Pro 3:** download the repository and add `WaPOR Layer Status.pyt` in the Catalog pane (*Toolboxes > Add Toolbox*). Keep it next to the folder `wapor_layer_status`. No extension is needed.
 
 **Command line:** Python 3.9 or later, nothing to install.
 
@@ -44,6 +44,10 @@ The table also holds the size, the MD5 checksum and the address of each file, so
 
 Products: AETI, T, E, I, NPP and RSM of levels 1, 2 and 3, dekadal.
 
+### Compare two versions (ArcGIS Pro)
+
+The toolbox also has *Compare two versions of a layer*. It subtracts an older copy from a newer one, saves the difference as a raster and reports the correlation, the mean difference and the share of pixels that changed. It works with any two single-band rasters of the same extent, pixel size and coordinate system; both are read into memory, so do not use it on whole level 1 and 2 layers. Two copies of one layer to try it on are in `sample_data.zip` under *Releases*; expected result: 11.9% of the pixels changed by 0.5 mm per day or more, correlation 0.996.
+
 ## How it decides, and how far to trust it
 
 FAO's files carry no version flag, so the status is derived from two signs:
@@ -61,10 +65,10 @@ If the signs do not agree the tool says `unclear`. On 30 December 2026 they agre
 
 ## Test
 
-`python test_core.py` (no network needed).
+`python test_core.py` (no network needed). For the comparison: `python test_toolbox.py` with ArcGIS Pro's Python.
 
 ## Licence and data
 
-Code: MIT. The tool contains no WaPOR data; the picture above is made from FAO WaPOR v3 data (CC BY 4.0). Not made or endorsed by FAO.
+Code: MIT. The code contains no WaPOR data; the picture above and `sample_data.zip` are FAO WaPOR v3 data (CC BY 4.0). Not made or endorsed by FAO.
 
 Author: Rashid Hegazi, [ORCID 0009-0003-1063-0372](https://orcid.org/0009-0003-1063-0372)
